@@ -1186,7 +1186,7 @@
     }else if(!filingDateValid){
       confirmations.push(filingStatus === 'filed' ? '不適用届出の提出日が未確認です。' : '不適用届出の予定日が未確認です。');
     }else if(prePeriodFiling){
-      confirmations.push('期首前の届出です。特例の要件を満たす場合は施行日前でも提出できます。対象課税期間、簡易課税の適用履歴、参考事項欄の「飲食料品特例」の記載を確認してください（国税庁Q&A問３－５）。'
+      confirmations.push('期首前の届出です。特例の要件を満たす場合は施行日前でも提出できます。通常の届出要件と特例の違い、対象課税期間、簡易課税の適用履歴、参考事項欄の「飲食料品特例」の記載を確認してください（国税庁Q&A問３－５）。'
         + (start === FOOD_PROPOSAL.start ? ' ４月１日期首の場合、４月１日前の提出は期首前にも当たります。今回の特例を除外せずに確認する必要があります。' : ''));
     }else if(!periodValid || filingDate > end){
       reasons.push('届出日が資料上の対象課税期間中ではありません。休日等の取扱いを含む個別確認が必要です。');

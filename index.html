@@ -6049,7 +6049,7 @@ function calculateSwitchDecision(calc){
     `食品仕入価: ${calc.ctx.foodPurchasePriceBasis === 'grossFixed' ? '税込価格据置' : '税抜価格据置'}`,
     calc.ctx.foodForecastMethod === 'uniform' ? '取引は期間内に日数で均等発生と仮定' : '1％対象期間分を手入力',
     execution.prePeriodFiling
-      ? '期首前の不適用届出です。特例の要件を満たす場合は施行日前でも提出できます。対象課税期間、簡易課税の適用履歴、参考事項欄の「飲食料品特例」の記載を確認してください（国税庁Q&A問３－５）。'
+      ? '期首前の不適用届出です。特例の要件を満たす場合は施行日前でも提出できます。通常の届出要件と特例の違い、対象課税期間、簡易課税の適用履歴、参考事項欄の「飲食料品特例」の記載を確認してください（国税庁Q&A問３－５）。'
       : '一般課税への切替は、対象期の期中に不適用届出書を提出した場合に課税期間の初日から適用する資料上の特例として判定'
   ];
   const conditionsConfirmed = !calc.csvPartial && calc.comparisonReady && simplified?.eligible && regular?.eligible && economics.complete

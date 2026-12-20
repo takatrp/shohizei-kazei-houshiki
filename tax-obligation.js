@@ -167,7 +167,7 @@
     return {...filed,route,effectiveFrom,taxableWindow:{start:effectiveFrom,end:p.end},deadline,
       policyScenario,obligation:'taxable',bindingKind:route==='election'?'taxableElection':'invoiceRegistration',bindingThrough:through,
       exitStatus:input.assetRestrictionState==='no'?'requiresCancellation':input.assetRestrictionState==='yes'?'restricted':'unknown',
-      reasons:[...filed.reasons,...(policyScenario?['食品1％の課税選択届出特例は成立前の改正案に基づく仮定です。']:[]),
+      reasons:[...filed.reasons,...(policyScenario?['飲食料品1％に伴う課税選択の特例は、対象期間・適用要件・届出状況を個別に確認してください。']:[]),
         input.assetRestrictionState==='no'?'免税へ戻るには拘束期間経過後の不適用届出又は登録取消と、その期の納税義務判定が必要です。':input.assetRestrictionState==='yes'?'資産取得による免税復帰の制限があります。制限対象期間を確認してください。':'調整対象固定資産・高額特定資産等による免税復帰の制限が未確認です。']};
   }
   function assessExit(input,entry,p){

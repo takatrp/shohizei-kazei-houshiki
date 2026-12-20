@@ -34,7 +34,7 @@ test('R33-07: 食品の期中不適用届出予定は初年度・2年目・継�
     assert.equal(result.reference,true);
     assert.equal(result.filingExecution,'planned');
     assert.match(result.reasons.join(''),/予定日に提出/);
-    assert.match(result.reasons.join(''),/未施行/);
+    assert.match(result.reasons.join(''),/個別の要件確認/);
     assert.equal(result.foodDiscontinuance.effectiveFrom,'2027-01-01');
     assert.equal(result.transitions[0].state.previousMethod,'regular');
   }

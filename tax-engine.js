@@ -691,7 +691,7 @@
       ? 2
       : Math.max(0, state.assetRestriction - 1);
     const action = (foodDiscontinuance
-      ? `食品1％改正案の対象期に限る不適用届出（${foodDiscontinuance.filingExecution === 'planned' ? '期限内提出を仮定' : '提出済みとの入力'}）により本則課税へ移行。簡易課税の届出効力は終了`
+      ? `食品1％の対象期に限る不適用届出（${foodDiscontinuance.filingExecution === 'planned' ? '期限内提出を仮定' : '提出済みとの入力'}）により本則課税へ移行。簡易課税の届出効力は終了`
       : routeAction(key, context))
       + (context.conditionalElection && !context.discontinue && !context.newElection
         ? '（先の届出計画が実行された場合の条件付き）' : '')
@@ -842,7 +842,7 @@
     const condition = proposal.filingExecution === 'planned'
       ? '簡易課税制度選択不適用届出書を予定日に提出することが条件です。提出済みではありません。'
       : '不適用届出書は提出済みとの入力仮定です。届出書と受付記録を確認してください。';
-    const premise = '飲食料品1％は未施行の改正案に基づく参考試算であり、現行法の確定適用ではありません。';
+    const premise = '飲食料品1％の適用を前提とした参考試算です。申告・届出の判断には個別の要件確認が必要です。';
     return {
       eligibility:ELIGIBILITY.ELIGIBLE,
       reasons:[condition,premise],
@@ -1150,7 +1150,7 @@
     const reasons = [];
     const confirmations = [];
 
-    if(input.scenario !== 'foodProposal') reasons.push('飲食料品1％・大綱に基づく試算ではありません。');
+    if(input.scenario !== 'foodProposal') reasons.push('飲食料品1％（2027年4月適用開始）の試算ではありません。');
     if(!periodValid) reasons.push('課税期間の開始日と終了日を確認してください。');
     else if(!containsStartDate) reasons.push('2027年4月1日を含む課税期間ではないため、今回の届出特例の対象期ではありません。');
 
@@ -1186,7 +1186,7 @@
     }else if(!filingDateValid){
       confirmations.push(filingStatus === 'filed' ? '不適用届出の提出日が未確認です。' : '不適用届出の予定日が未確認です。');
     }else if(prePeriodFiling){
-      confirmations.push('期首前の届出です。通常の届出要件と、法案成立後の事前提出が今回の特例として扱われるかが未確認です。国税庁Q&A問３－５と成立後の法令・届出案内に基づく確認が必要です。'
+      confirmations.push('期首前の届出です。特例の要件を満たす場合は施行日前でも提出できます。対象課税期間、簡易課税の適用履歴、参考事項欄の「飲食料品特例」の記載を確認してください（国税庁Q&A問３－５）。'
         + (start === FOOD_PROPOSAL.start ? ' ４月１日期首の場合、４月１日前の提出は期首前にも当たります。今回の特例を除外せずに確認する必要があります。' : ''));
     }else if(!periodValid || filingDate > end){
       reasons.push('届出日が資料上の対象課税期間中ではありません。休日等の取扱いを含む個別確認が必要です。');

@@ -7,6 +7,15 @@
 
   const RELEASE_HISTORY = Object.freeze([
     Object.freeze({
+      version:'r36.0.6',date:'2026-12-20',
+      title:'飲食料品1％の改正法成立を案内に反映',
+      category:'usability',recalcRecommended:false,
+      changes:Object.freeze([
+        '成立日と適用期間を明記し、国税庁の特設サイトと12月改訂版Q&Aへのリンクを追加',
+        '画面・印刷・コピー・CSVの説明と届出の確認事項を更新。計算式・保存形式の変更なし'
+      ])
+    }),
+    Object.freeze({
       version:'r36.0.5',date:'2026-10-25',
       title:'確定CSVの返品・未確認事項を注意付き概算へ接続',
       category:'calculation',recalcRecommended:true,
@@ -562,7 +571,7 @@
   ]);
 
   const DEFERRED_LIMITATIONS = Object.freeze([
-    '食品1％は改正案に基づく政策試算です。輸入や複数業種返品・負基礎を伴う中間特例等は一次根拠の確認待ちとして未算定にします。',
+    '食品1％は改正法に基づく参考試算です。輸入や複数業種返品・負基礎を伴う中間特例等は一次根拠の確認待ちとして未算定にします。',
     '免税から課税を選択した場合の金額は棚卸・固定資産の詳細調整前の概算です。資産・元取引・届出履歴が不明な経路を選択可能と断定しません。',
     '4期試算は現在の売上・仕入構成が続く仮定です。実際の届出提出日、過去の適用履歴、将来の取引予測は原資料で確認してください。',
     '課税売上割合に準ずる割合、非課税資産の輸出、特定課税仕入れ等がある場合は個別確認が必要です。',
@@ -577,8 +586,8 @@
     updatedAt:RELEASE_HISTORY[0].date,
     currentLawBasisDate:'2026-07-11',
     currentLawBasisLabel:'2026年7月11日時点（国税庁公表資料ベース）',
-    proposalBasisDate:'2026-09-15',
-    proposalBasisLabel:'2026年10月24日確認・国税庁の2026年9月Q&A・10月ドラフト様式と審議中の法案に基づく未施行の政策試算',
+    proposalBasisDate:'2026-12-20',
+    proposalBasisLabel:'2026年12月14日成立・国税庁Q&A（令和8年12月改訂）／1％適用期間は2027年4月1日から2029年3月31日まで',
     lawBasisDate:'2026-07-11',
     lawBasisLabel:'2026年7月11日時点（国税庁公表資料ベース）',
     latestReleaseTitle:RELEASE_HISTORY[0].title

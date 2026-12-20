@@ -27,7 +27,7 @@
   }
 
   function taxPrecision(calc, key){
-    if(calc.ctx?.taxScenario === 'foodProposal') return '食品政策概算';
+    if(calc.ctx?.taxScenario === 'foodProposal') return '食品1％概算';
     const result = key === 'regular' ? calc.returnCalculation : calc.salesMethodCalculations?.[key];
     if(result?.referenceCalculable) return result.exactComplete ? '申告書段階' : '申告書段階・参考算定';
     return '現行制度概算';
@@ -74,7 +74,7 @@
     const sourceCtx = calc?.ctx || null;
     const currentCtx = ctx || sourceCtx || {};
     const reasons = [];
-    if(currentCtx.taxScenario==='foodProposal'&&calc?.purchases?.imported?.policyUnknown) reasons.push('輸入税の行区分・金額・概算前提を確認するまで、政策試算の資金繰りは未算定です。');
+    if(currentCtx.taxScenario==='foodProposal'&&calc?.purchases?.imported?.policyUnknown) reasons.push('輸入税の行区分・金額・概算前提を確認するまで、参考試算の資金繰りは未算定です。');
     const assumptions = [...(calc?.purchases?.imported?.assumptions || [])];
     const start = currentCtx.start || '';
     const end = currentCtx.end || '';
@@ -116,7 +116,7 @@
     if(calc?.csvOriginText) assumptions.push(calc.csvOriginText);
     if(calc?.csvReview?.reviewItems?.length) assumptions.push('CSVの明示1％仕訳に元取引の未確認事項があります。');
     if(calc?.inputUnconfirmedItems?.length) assumptions.push(...calc.inputUnconfirmedItems);
-    if(currentCtx.taxScenario === 'foodProposal') assumptions.push('飲食料品1％は未施行の政策に基づく参考試算です。');
+    if(currentCtx.taxScenario === 'foodProposal') assumptions.push('飲食料品1％の適用を前提とした参考試算です。申告・届出の判断には個別の要件確認が必要です。');
     for(const [label,plan] of [['基準案A',base],['比較案B',changed]]){
       if(plan.conditional) assumptions.push(`${label}は食品特例の${plan.filingExecution === 'planned' ? '届出予定を満たすことが条件' : '提出済みとの入力仮定'}による参考試算です。${plan.reasons.join(' / ')}`);
     }

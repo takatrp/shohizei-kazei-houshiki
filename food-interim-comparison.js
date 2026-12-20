@@ -9,7 +9,7 @@
   'use strict';
   const POLICY_VERSION = 'nta-food-qa-2026-09-q3-8-proposal';
   const SOURCE_URL = 'https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf';
-  const POLICY_NOTICE = '食品1％改正案の政策試算です。制度成立・正式様式の確認前で、特例の利用予定や申告を意味しません。中間納付の変更は年税額の減少ではありません。';
+  const POLICY_NOTICE = '飲食料品1％に伴う中間納付特例の参考試算です。特例の利用予定や申告を意味しません。中間納付の変更は年税額の減少ではありません。';
   const deemed = Object.freeze({type1:.9,type2:.8,type3:.7,type4:.6,type5:.5,type6:.4});
   const missing = (reasons,category = 'b') => ({status:'unavailable',national:null,local:null,total:null,
     reasons:[...new Set(reasons)],blockers:[...new Set(reasons)].map(reason => ({category,reason}))});
@@ -288,7 +288,7 @@
       salesReturnGroups:[...salesReturnGroups.values()],calculation,declaration,transactionSnapshot,
       assumptions:['実際の前期取引の税抜金額を保持し、食品のみ開始時1％／終了時8％と仮定しています。',
         '返品は元取引時の課税状態・元税率で別控除し、食品通常取引の税率置換へ混ぜません。返品取消は符号を一度だけ反映します。',
-        '国税・地方税は既存の申告書段階の端数処理を使う政策参考値です。輸入・個別調整の根拠不明は自動補完しません。']};
+        '国税・地方税は既存の申告書段階の端数処理を使う参考値です。輸入・個別調整の根拠不明は自動補完しません。']};
   }
 
   function settlement(annualTax, plan){

@@ -674,9 +674,12 @@ test('CSVインジェクション文字列を無害化する', () => {
 test('リリースメタデータを最新版から一元生成する', () => {
   assert.equal(release.APP_META.version, release.RELEASE_HISTORY[0].version);
   assert.equal(release.APP_META.updatedAt, release.RELEASE_HISTORY[0].date);
-  assert.equal(release.APP_META.version, 'r36.0.5');
-  assert.equal(release.RELEASE_HISTORY[0].recalcRecommended,true);
-  assert.match(release.RELEASE_HISTORY[0].title,/確定CSV.*注意付き概算/);
+  assert.equal(release.APP_META.version, 'r36.0.6');
+  assert.equal(release.RELEASE_HISTORY[0].recalcRecommended,false);
+  assert.match(release.RELEASE_HISTORY[0].title,/改正法成立/);
+  const csvFix=release.RELEASE_HISTORY.find(item=>item.version==='r36.0.5');
+  assert.equal(csvFix.recalcRecommended,true);
+  assert.match(csvFix.title,/確定CSV.*注意付き概算/);
   const precisionRelease=release.RELEASE_HISTORY.find(item=>item.version==='r36.0.4');
   assert.match(precisionRelease.title,/食品対象期間額.*計算停止/);
   assert.doesNotMatch(release.RELEASE_HISTORY[0].title,/未公開/);
@@ -737,7 +740,7 @@ test('リリースメタデータを最新版から一元生成する', () => {
   assert.equal(previous[9].version,'r30');
   assert.equal(previous[9].recalcRecommended,true);
   assert.match(release.APP_META.currentLawBasisLabel, /国税庁/);
-  assert.match(release.APP_META.proposalBasisLabel, /未施行/);
+  assert.match(release.APP_META.proposalBasisLabel, /2026年12月14日成立.*2027年4月1日.*2029年3月31日/);
 });
 
 test('4期表示に最有利見込みを使わず、出力関数に版数と未確認事項がある', () => {

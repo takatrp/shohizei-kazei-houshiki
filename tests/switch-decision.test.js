@@ -290,7 +290,7 @@ test('[U04] 顧客用モデルへ所内原価・採算・内部メモを渡さ�
   });
   const customer = buildCustomerReportData({
     economics:economic(),
-    scenarioLabel:'飲食料品1％・大綱に基づく試算',
+    scenarioLabel:'飲食料品1％（2027年4月適用開始）の試算',
     internalComment:secret,
     office,
     customerComment:'顧客向けコメント'

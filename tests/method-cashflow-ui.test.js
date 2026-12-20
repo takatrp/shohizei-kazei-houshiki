@@ -20,7 +20,7 @@ function source(name){
 test('STEP3から方式別STEP4への専用導線と旧モードの並存',()=>{
   for(const snippet of ['id="methodToCashflowBtn"','value="methodImpact"','value="rateImpact"',
     'id="cashflowBaseMethod"','id="cashflowChangedMethod"','id="cashflowBaseSettlementMonth"',
-    'id="cashflowChangedRefundMonth"','src="method-cashflow-adapter.js"',
+    'id="cashflowChangedRefundMonth"',`src="method-cashflow-adapter.js?v=${require('../package.json').version}"`,
     'src="cashflow-defaults.js"','src="input-requirements.js"']) assert.ok(html.includes(snippet),snippet);
   assert.match(source('renderCashflow'),/if\(methodImpact\)\{ renderMethodCashflow\(calc,comparison\); return; \}/);
   assert.match(source('renderMethodCashflow'),/ShohizeiMethodCashflowAdapter\.create\(\{ctx:calc\.ctx,calc,baseKey,changedKey\}\)/);

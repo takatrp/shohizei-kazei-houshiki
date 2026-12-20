@@ -12,7 +12,7 @@ test('飲食店の4金額案内は8％テイクアウト等と10％店内・酒�
 });
 test('4金額の政策前提・業種案内を変えても入力値と変換行を変更しない',()=>{
   const original=JSON.stringify(input),before=quick.build(input);
-  for(const industry of ['restaurant','manufacturing']){const view=quick.presentation({industry,taxScenario:'foodProposal'});assert.match(view.intro,/8％実績.*1％政策試算/);assert.match(view.assumptions[0],/実際の1％取引ではありません/);}
+  for(const industry of ['restaurant','manufacturing']){const view=quick.presentation({industry,taxScenario:'foodProposal'});assert.match(view.intro,/8％実績.*1％参考試算/);assert.match(view.assumptions[0],/実際の1％取引ではありません/);}
   assert.equal(JSON.stringify(input),original);assert.deepEqual(quick.build(input).rows,before.rows);
 });
 

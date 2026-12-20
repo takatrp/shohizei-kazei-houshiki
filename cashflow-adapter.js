@@ -209,7 +209,7 @@
     distribution = 'uniform',sourcePeriodStart = '',sourcePeriodEnd = '',sourcePeriodConfirmed = false,
     csvMonthlyDateUnknownCount = 0,transactionBasis = null} = {}){
     const reasons = [];
-    if(calc?.purchases?.imported?.policyUnknown) reasons.push('輸入税の行区分・金額・概算前提を確認するまで、輸入税支出を含む政策資金繰りは未算定です。');
+    if(calc?.purchases?.imported?.policyUnknown) reasons.push('輸入税の行区分・金額・概算前提を確認するまで、輸入税支出を含む食品1％の資金繰りは未算定です。');
     const assumptions = [...(calc?.purchases?.imported?.assumptions || [])];
     const periodStart = ctx?.start || calc?.ctx?.start || '';
     const periodEnd = ctx?.end || calc?.ctx?.end || '';

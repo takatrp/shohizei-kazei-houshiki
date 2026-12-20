@@ -242,6 +242,9 @@
   .notice.warn{background:var(--warn-bg);border-color:#ffd589;color:#6f3f04}
   .notice.bad{background:var(--bad-bg);border-color:#ffc1ba;color:#7f1d1d}
   .period-inline-notice{margin-top:8px;font-weight:800}
+  .notice.food-law-note{background:#eff8fc;border-color:#a8d3e5;color:#174764;font-size:13px;line-height:1.6}
+  .food-law-note strong{display:block;font-size:14px}
+  .food-law-note a{color:#005f86;text-decoration:underline}
   .major-warning{border-width:2px;font-size:13px;font-weight:800}
   .major-warning strong{display:block;color:#5f3402;font-size:14px;margin-bottom:4px}
   .proposal-period-block{border:3px solid #b91c1c!important;background:#fff1f2!important;font-size:16px;line-height:1.7;padding:16px;margin:12px 0}
@@ -522,7 +525,7 @@
       <input type="radio" name="workflowPurpose" id="purposeRegular" value="regular" checked><label for="purposeRegular">通常の課税方式を比較する</label>
       <input type="radio" name="workflowPurpose" id="purposeFoodSwitch" value="foodSwitch"><label for="purposeFoodSwitch">追加費用も比較する</label>
     </div>
-    <div class="notice warn" id="workflowProposalNotice" style="display:none;margin-top:8px">改正案・法案成立前の資料に基づく政策試算です。現行の申告・届出判断には使用できません。</div>
+    <div class="notice food-law-note" id="workflowProposalNotice" style="display:none;margin-top:8px">飲食料品1％の適用を前提とした参考試算です。申告・届出の判断には個別の要件確認が必要です。</div>
     <div class="notice warn" id="workflowMigrationNotice" style="display:none;margin-top:8px"></div>
   </section>
   <div class="panel workflow-sticky no-print" id="workflowSticky">
@@ -557,7 +560,7 @@
       <h2>資金繰りへの影響</h2>
       <div class="is-hidden" aria-hidden="true"><span id="cashflowComparisonTypeLabel">旧比較モード（内部回帰用）</span><div class="cashflow-mode-switch" role="group" aria-labelledby="cashflowComparisonTypeLabel"><label><input type="radio" name="cashflowComparisonType" value="rateImpact" checked> 食品1％の税率変更による資金差額</label><label><input type="radio" name="cashflowComparisonType" value="methodImpact"> 課税方式別の資金推移</label></div></div>
       <div class="step4-method-picker no-print"><strong id="step4DisplayTaxMethodLabel">表示する課税方式</strong><div id="step4DisplayTaxMethodButtons" class="step4-method-buttons" role="group" aria-labelledby="step4DisplayTaxMethodLabel"></div><p id="step4MethodSummary" class="mini" role="status"></p></div>
-      <p class="mini" id="cashflowScopeGuide">食品の軽減8％を維持する案と、対象食品を1％へ変更する案の資金差額です。改正案・法案成立前の政策試算であり、実際の入出金予定や申告額ではありません。</p>
+      <p class="mini" id="cashflowScopeGuide">食品の軽減8％を維持する案と、対象食品を1％へ変更する案の資金差額です。改正法に基づく参考試算であり、実際の入出金予定や申告額ではありません。</p>
       <p class="mini" id="cashflowScopeDetail">STEP1で指定した対象期の取引と、その回収・支払・税金精算までの差額です。対象期より前からの差額持越し、翌期以後の新規取引、会社全体の資金残高は含みません。</p>
       <div id="cashflowModeNotice" class="notice warn is-hidden"></div>
       <div id="cashflowInherited"></div>
@@ -763,7 +766,7 @@
         </div>
         <div class="notice warn period-inline-notice" id="periodInlineNotice" style="display:none"></div>
         <p class="notice warn is-hidden" id="proposalPeriodConfirmationNotice">課税期間が1年以外のため、中間納付は自動計算しません。中間納付予定は手入力で確認してください。</p>
-        <div class="notice bad proposal-period-block is-hidden" id="proposalPeriodBlockedNotice" role="alert" aria-live="assertive"><strong id="proposalPeriodBlockedTitle"></strong><span id="proposalPeriodBlockedReason"></span><p>このツールの政策試算対象期間です。改正案・法案成立前の試算として扱います。日付を修正するか、現行税率へ切り替えてください。</p></div>
+        <div class="notice bad proposal-period-block is-hidden" id="proposalPeriodBlockedNotice" role="alert" aria-live="assertive"><strong id="proposalPeriodBlockedTitle"></strong><span id="proposalPeriodBlockedReason"></span><p>飲食料品の1％適用期間は2027年4月1日から2029年3月31日までです。日付を修正するか、現行税率へ切り替えてください。</p></div>
 
         <h3 id="amountModeHeading">入力金額</h3>
         <div class="segmented" id="amountModeChoices">
@@ -782,13 +785,14 @@
           <summary>食品1％試算の前提を確認</summary>
           <div class="segmented" style="margin-top:7px">
             <input type="radio" name="taxScenario" id="taxScenarioFood1" value="foodProposal">
-            <label for="taxScenarioFood1">飲食料品1％・大綱に基づく試算</label>
+            <label for="taxScenarioFood1">飲食料品1％（2027年4月適用開始）の試算</label>
           </div>
-          <div class="mini" style="margin-top:5px">改正案・法案成立前の資料に基づく試算です。現行申告・届出判断には使用できません。</div>
+          <div class="mini" style="margin-top:5px">飲食料品1％の適用を前提とした参考試算です。申告・届出の判断には個別の要件確認が必要です。</div>
           <div id="foodProposalFields" class="is-hidden" style="margin-top:9px">
-            <div class="notice bad major-warning">
-              <strong>改正案・法案成立前</strong>
-              国税庁パンフレット「飲食料品に係る２年間の消費税率引下げについて」（令和8年9月）に基づく試算です。1％対象期間は2027年4月1日から2029年3月31日です。
+            <div class="notice food-law-note">
+              <strong>飲食料品の消費税率引下げ（2026年12月14日成立）</strong>
+              対象となる飲食料品の税率は、2027年4月1日から2029年3月31日まで1％です。<br>
+              国税庁　<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm" target="_blank" rel="noopener noreferrer">消費税率引下げ特設サイト</a> ／ <a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf" target="_blank" rel="noopener noreferrer">Q&amp;A（令和8年12月改訂・PDF）</a>
             </div>
             <div class="grid two" style="margin-top:8px">
               <div class="field">
@@ -1238,7 +1242,7 @@
           <button type="button" class="btn danger no-print" id="resetBtn">リセット</button>
         </div>
         <div class="notice warn" id="storageNotice" style="display:none;margin-bottom:10px"></div>
-        <div class="notice bad major-warning" id="resultScenarioNotice" style="display:none;margin-bottom:10px"></div>
+        <div class="notice food-law-note" id="resultScenarioNotice" style="display:none;margin-bottom:10px"></div>
         <div class="notice bad" id="inputErrorNotice" style="display:none;margin-bottom:10px"></div>
         <div class="result-method-selection no-print"><strong id="resultMethodSelection">比較対象：未選択</strong><button type="button" class="btn secondary" id="changeComparisonMethods">変更</button></div>
         <div id="resultHero" class="result-hero"></div>
@@ -1327,7 +1331,7 @@
         <button type="button" class="btn secondary" id="toggleSwitchDecisionBtn" aria-expanded="false">手間・費用を含めて一般課税への切替を検討</button>
       </div>
       <div id="switchDecisionFields" class="is-hidden" style="margin-top:10px">
-        <div class="notice bad major-warning" id="switchProposalNotice"></div>
+        <div class="notice food-law-note" id="switchProposalNotice"></div>
 
         <div id="switchExecutionFields"><h3>切替の実行条件（資料を確認して一次検討）</h3>
         <div class="grid two">
@@ -1533,10 +1537,10 @@ const TAX_SCENARIOS = {
     notice:'標準税率10％・軽減税率8％で計算します。'
   },
   foodProposal: {
-    label:'飲食料品1％・大綱に基づく試算',
+    label:'飲食料品1％（2027年4月適用開始）の試算',
     reducedRate:8,
     foodRate:1,
-    notice:'改正案・法案成立前の資料に基づく試算です。1％対象期間分として確認した食品だけを1％で計算し、新聞・旧税率適用食品は8％、外食・酒類等は10％のまま扱います。'
+    notice:'改正法に基づく参考試算です。1％対象期間分として確認した食品だけを1％で計算し、新聞・旧税率適用食品は8％、外食・酒類等は10％のまま扱います。'
   }
 };
 
@@ -2857,7 +2861,7 @@ function renderWorkflow(calc, decision){
   if(calc.ctx.entity !== 'individual' || !calc.ctx.individualCalendarYear) $('specialPeriodDetails').open = true;
   $('specialPeriodDetails').classList.toggle('is-hidden', calc.ctx.entity === 'individual' && calc.ctx.individualCalendarYear && workflowStep !== 1);
   const methodNames = chosen.map(method => method === 'regular' ? '一般課税' : METHOD_LABELS[method]);
-  $('workflowStepSummary').textContent = `計算前提：${calc.ctx.taxScenario === 'foodProposal' ? '未施行の食品1％試算' : '現行制度'}｜対象期 ${calc.ctx.start || '-'}〜${calc.ctx.end || '-'}｜試算方式 ${methodNames.join('・') || '未選択'}`
+  $('workflowStepSummary').textContent = `計算前提：${calc.ctx.taxScenario === 'foodProposal' ? '食品1％試算' : '現行制度'}｜対象期 ${calc.ctx.start || '-'}〜${calc.ctx.end || '-'}｜試算方式 ${methodNames.join('・') || '未選択'}`
     + (workflowStep === 5 ? (typeof cashflowComparisonType === 'function' && cashflowComparisonType() === 'methodImpact')
       ? `｜資金繰り表示：${$('cashflowBaseMethod').selectedOptions[0]?.textContent || '未選択'} → ${$('cashflowChangedMethod').selectedOptions[0]?.textContent || '未選択'}`
       : `｜資金繰り表示：${$('cashflowMethod').selectedOptions[0]?.textContent || '未選択'}・${latestCashflow?.adapter ? cashflowDistributionLabel(latestCashflow.adapter.distribution) : $('cashflowDistribution').selectedOptions[0]?.textContent || '対象日数で均等配分'}` : '');
@@ -3699,7 +3703,7 @@ function projectionPeriods(ctx){
 function currentLawProjectionNotice(ctx){
   if(ctx.viewMode !== 'projection' || ctx.taxScenario !== 'current') return '';
   if(!projectionPeriods(ctx).some(period => proposalOverlapFraction(period.start, period.end) > 0)) return '';
-  return '4期の対象期間に未施行の食品1％提案期間が含まれますが、この4期試算は全期を現行税率（標準10％・軽減8％）で計算し、食品1％提案を反映していません。';
+  return '4期の対象期間に食品1％の適用期間が含まれますが、この4期試算は全期を現行税率（標準10％・軽減8％）で計算し、食品1％を反映していません。';
 }
 
 function projectionBaseForIndex(calc, index){
@@ -4940,11 +4944,11 @@ function renderTaxScenarioNotice(calc){
   const reducedSalesOrPurchases = BUSINESS_TYPES.some(type => amountState(type.key + 'Sale8').value > 0) || amountState('purchase8').value > 0;
   const alternativeAvailable = !isSimulation && reducedSalesOrPurchases && proposalOverlapFraction(calc.ctx.start, calc.ctx.end) > 0;
   notice.style.display = isSimulation || preservedForecast || alternativeAvailable ? '' : 'none';
-  notice.textContent = isSimulation ? '' : alternativeAvailable ? 'この期間には未施行の食品1％試算も選択できます。課税区分別の行入力では、軽減8％の税込金額を食品1％対象額の初期値にします。' : '';
+  notice.textContent = isSimulation ? '' : alternativeAvailable ? 'この期間には食品1％試算も選択できます。課税区分別の行入力では、軽減8％の税込金額を食品1％対象額の初期値にします。' : '';
   if(preservedForecast) notice.textContent += ' 保存済みの1％予測内数を保持していますが、現行税率の計算には含めていません。再確認してください。';
   resultNotice.style.display = isSimulation ? '' : 'none';
   resultNotice.innerHTML = isSimulation
-    ? '<strong>未施行制度のシミュレーションです</strong>現行申告・届出判断には使用できません。'
+    ? '<strong>飲食料品1％（2027年4月適用開始）</strong>飲食料品1％の適用を前提とした参考試算です。申告・届出の判断には個別の要件確認が必要です。'
     : '';
   $('foodProposalFields').classList.toggle('is-hidden', !isSimulation);
   $('purchaseFood1Field').classList.toggle('is-hidden', !isSimulation);
@@ -5230,7 +5234,7 @@ function traceRounding(calc, method){
   const detail = calc.roundingDetails?.[method.key];
   if(!detail){
     return calc.ctx.taxScenario === 'foodProposal' && calc.ctx.declarationRounding
-      ? traceLine('端数処理', '食品1％案は申告書段階の端数処理未対応。計算は丸め前の値を使用し、画面では円表示に丸めます。')
+      ? traceLine('端数処理', '食品1％試算は申告書段階の端数処理未対応。計算は丸め前の値を使用し、画面では円表示に丸めます。')
       : traceLine('画面表示', `表示額：${traceMoney(method.amount)}`, '申告書段階の端数処理は行わず、円表示だけを丸めています。');
   }
   const sales = detail.nationalSales;
@@ -5591,7 +5595,7 @@ function renderComparisonPrint(calc, comparison, headerHtml, rowsHtml){
   ];
   const notes = [...new Set([...(comparison?.notes || []).filter(note => note !== calc.csvOriginText && note !== calc.csvRecoveryText && note !== reviewNotice && !reasonEntries.has(reasonKey(note))), ...methodNotes, ...reasonNotes, ...cautions])];
   const warnings = ['所内の一次試算用。申告税額や方式の適用を確定するものではありません。'];
-  if(calc.ctx.taxScenario === 'foodProposal') warnings.push('飲食料品1％は大綱に基づく未施行制度の試算です。');
+  if(calc.ctx.taxScenario === 'foodProposal') warnings.push('飲食料品1％は改正法に基づく参考試算です。');
   if(calc.inputErrors.length) warnings.push(`入力エラー${calc.inputErrors.length}件のため未算定です。画面で該当入力を確認してください。`);
   else if(calc.salesEntryRequired) warnings.push('課税売上が未入力のため未算定です。');
   else if(calc.comparisonProvisional) warnings.push('未確認・仮定・CSV由来を含む入力済み金額に基づく参考比較です。');
@@ -5701,7 +5705,7 @@ function printMethodComparison(){
 function renderEligibilityNotice(calc){
   const messages = [];
   if(calc.ctx.taxScenario !== 'current'){
-    messages.push('消費税率の前提: 飲食料品1％は改正案・法案成立前の大綱に基づく試算です。現行申告用の判定ではありません。');
+    messages.push('消費税率の前提: 飲食料品1％は改正法に基づく参考試算です。現行申告用の判定ではありません。');
     if(calc.ctx.proposalFoodClassificationState === 'unknown') messages.push('軽減8％売上について、食品・新聞等・旧税率の区分が未確認です。');
     if(calc.ctx.proposalPurchaseClassificationState === 'unknown') messages.push('軽減8％仕入について、食品・新聞等・旧税率の区分が未確認です。');
   }
@@ -5817,7 +5821,7 @@ function buildAssumptionRows(calc){
     ['課税期間', `${calc.ctx.start || '-'} から ${calc.ctx.end || '-'}`],
     ['事業者区分', calc.ctx.entity === 'individual' ? '個人' : '法人'],
     ['入力金額', calc.ctx.amountMode === 'included' ? '税込' : '税抜'],
-    ['制度区分', calc.ctx.taxScenario === 'current' ? '現行制度' : '未施行制度の政策試算'],
+    ['制度区分', calc.ctx.taxScenario === 'current' ? '現行制度' : '飲食料品1％（2027年4月適用開始）'],
     ...(selected.length < 4 ? [['比較する申告方式', selected.map(key => METHOD_LABELS[key]).filter(Boolean).join('・')]] : []),
     ...(currentLawProjectionNotice(calc.ctx) ? [['4期試算の税率前提', currentLawProjectionNotice(calc.ctx)]] : []),
     ...(specialSelected ? [['インボイス登録', confirmationLabel(calc.ctx.invoiceRegistered)],
@@ -6045,7 +6049,7 @@ function calculateSwitchDecision(calc){
     `食品仕入価: ${calc.ctx.foodPurchasePriceBasis === 'grossFixed' ? '税込価格据置' : '税抜価格据置'}`,
     calc.ctx.foodForecastMethod === 'uniform' ? '取引は期間内に日数で均等発生と仮定' : '1％対象期間分を手入力',
     execution.prePeriodFiling
-      ? '期首前の不適用届出は、通常の届出要件に加え、法案成立後の事前提出が今回の特例として扱われるか、国税庁Q&A問３－５と成立後の法令・届出案内で要確認'
+      ? '期首前の不適用届出です。特例の要件を満たす場合は施行日前でも提出できます。通常の届出要件と特例の違い、対象課税期間、簡易課税の適用履歴、参考事項欄の「飲食料品特例」の記載を確認してください（国税庁Q&A問３－５）。'
       : '一般課税への切替は、対象期の期中に不適用届出書を提出した場合に課税期間の初日から適用する資料上の特例として判定'
   ];
   const conditionsConfirmed = !calc.csvPartial && calc.comparisonReady && simplified?.eligible && regular?.eligible && economics.complete
@@ -6056,10 +6060,10 @@ function calculateSwitchDecision(calc){
     economics,
     execution,
     scenarioLabel:calc.ctx.taxScenarioLabel,
-    proposalNotice:'改正案・法案成立前の資料に基づく試算です。現行申告・届出判断には使用できません。',
+    proposalNotice:'飲食料品1％の適用を前提とした参考試算です。申告・届出の判断には個別の要件確認が必要です。',
     sourceBasis:APP_META.proposalBasisLabel,
     comparisonPeriod:`${calc.ctx.start || '-'} から ${calc.ctx.end || '-'}`,
-    reportStatus:confirmed ? '顧客説明用・入力条件確認済み（未施行試算）' : plannedConfirmed ? '条件付き顧客説明用・期限内提出予定（未提出）' : '参考試算・未確認事項あり',
+    reportStatus:confirmed ? '顧客説明用・入力条件確認済み（食品1％試算）' : plannedConfirmed ? '条件付き顧客説明用・期限内提出予定（未提出）' : '参考試算・未確認事項あり',
     assumptions
   });
   if(calc.csvPartial){
@@ -6125,7 +6129,7 @@ function renderSwitchDecision(calc, decision){
     && decision.economics.errors.length === 0 && decision.quote.errors.length === 0;
   ['copyCustomerDecisionBtn','downloadCustomerDecisionCsvBtn','printCustomerDecisionBtn'].forEach(id => {
     $(id).disabled = !customerOutputReady;
-    $(id).title = customerOutputReady ? '' : '1％政策試算の売上・仕入・追加負担に関する入力エラーを解消すると出力できます。';
+    $(id).title = customerOutputReady ? '' : '1％参考試算の売上・仕入・追加負担に関する入力エラーを解消すると出力できます。';
   });
   $('switchProposalNotice').classList.add('is-hidden');
   $('switchAdditionalCreditField').classList.toggle('is-hidden', $('switchCreditState').value !== 'confirmed');
@@ -6146,7 +6150,7 @@ function renderSwitchDecision(calc, decision){
     decision.execution.filingExecution === 'planned' ? '届出は予定であり、まだ提出済みではありません。' : '',
     decision.customer.twoYearBindingWaived ? '資料上、この対象期に限り簡易課税の2年継続適用要件を解除する扱いです。' : ''
   ].filter(Boolean);
-  const prePeriodDetails = decision.execution.prePeriodFiling ? `<details><summary>期首前届出の確認手順・その他の未確認事項</summary><ol><li>${decision.execution.filingExecution === 'filed' ? '届出書控え・受付記録' : '提出予定日と変更予定の課税期間'}で提出日・対象期を確認する。</li><li>過去の届出書・申告書等で簡易課税の適用履歴を確認する。</li><li>国税庁Q&A問３－５と成立後の届出案内を照合し、通常の届出要件と特例の関係を一次検討する。</li><li>確認できた日付・履歴・参照箇所と、見解又は判断できない点を整理して相談する。資料不足や期限切迫時は確認途中でも早めに相談する。</li></ol><ul>${decision.execution.confirmations.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></details>` : '';
+  const prePeriodDetails = decision.execution.prePeriodFiling ? `<details><summary>期首前届出の確認手順・その他の未確認事項</summary><ol><li>${decision.execution.filingExecution === 'filed' ? '届出書控え・受付記録' : '提出予定日と変更予定の課税期間'}で提出日・対象期を確認する。</li><li>過去の届出書・申告書等で簡易課税の適用履歴を確認する。</li><li>国税庁Q&A問３－５と届出書の記載要領を照合し、通常の届出要件と特例の関係を一次検討する。</li><li>確認できた日付・履歴・参照箇所と、見解又は判断できない点を整理して相談する。資料不足や期限切迫時は確認途中でも早めに相談する。</li></ol><ul>${decision.execution.confirmations.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></details>` : '';
   $('switchExecutionResult').className = `notice ${decision.customer.executionEligibility === ELIGIBILITY.ELIGIBLE ? '' : decision.customer.executionEligibility === ELIGIBILITY.UNKNOWN ? 'warn' : 'bad'}`.trim();
   $('switchExecutionResult').innerHTML = `<strong>${escapeHtml(decision.customer.executionStatus)}</strong><br>${escapeHtml(decision.customer.effectiveFromLabel)}<ul>${executionDetails.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>${prePeriodDetails}`;
 
@@ -6246,7 +6250,7 @@ function downloadCustomerDecisionCsv(report){
 function prepareCustomerPrint(report){
   const money = value => value === null ? '未算定' : yen(value);
   $('customerPrintReport').innerHTML = `
-    <div class="panel"><h1>${escapeHtml(report.title)}</h1><strong>${escapeHtml(report.reportStatus)}</strong><div class="notice bad"><strong>${escapeHtml(report.proposalNotice)}</strong><br>${escapeHtml(report.sourceBasis)}</div></div>
+    <div class="panel"><h1>${escapeHtml(report.title)}</h1><strong>${escapeHtml(report.reportStatus)}</strong><div class="notice food-law-note"><strong>${escapeHtml(report.proposalNotice)}</strong><br>${escapeHtml(report.sourceBasis)}</div></div>
     <div class="panel"><h2>比較結果</h2><div class="summary-list">
       ${[['比較期間',report.comparisonPeriod],[report.planA,money(report.planATax)],[report.planB,money(report.planBTax)],['税額差（A-B）',money(report.taxBenefit)],['追加支出後に残る差額',money(report.cashBenefitDisplay)],['差額の前提',cashBenefitBasisNote(report.cashBenefitBasis)],['作業時間の評価',report.timeCost === null ? '金額換算なし・または未算定' : yen(report.timeCost)],['費用・作業時間を考慮した差額',report.economicBenefit === null ? '金額換算なし・または未算定' : yen(report.economicBenefit)]].map(([key,value]) => `<div class="summary-item"><div class="k">${escapeHtml(key)}</div><div class="v">${escapeHtml(value)}</div></div>`).join('')}
     </div></div>
@@ -6600,7 +6604,7 @@ function cashflowAutoBasis(calc, comparison, methodKey){
     if(!unallocatedRegularAdjustment && proposal?.amount !== null && Number.isFinite(proposal?.amount)
       && (methodKey !== 'regular' || (Number.isFinite(calc.purchases?.adjustment) && calc.purchases.adjustment === 0))){
       changedNational = Math.trunc(proposal.amount * 0.78);
-      reasons.push('変更案の前期国税はSTEP3政策試算額を78％で概算按分した別前期仮定です。申告書内訳ではありません。');
+      reasons.push('変更案の前期国税はSTEP3参考試算額を78％で概算按分した別前期仮定です。申告書内訳ではありません。');
     }else reasons.push('変更案の国税内訳を安全に推計できません。前期確定国税額の入力へ切り替えてください。');
   }
   return {source:'STEP3現行税率額の前期代理仮定',quality:'概算',national,changedNational,priorStart,priorEnd,reasons};
@@ -7001,7 +7005,7 @@ function renderMethodCashflow(calc, comparison){
   const autoInterim = autoSelected ? methodCashflowAutoPlan(calc,comparison) : null;
   $('cashflowAutoSummary').innerHTML = cashflowAutoHtml(autoInterim);
   $('cashflowAutoToManual').disabled = !autoInterim?.ready;
-  $('cashflowInherited').innerHTML = `<div class="notice">STEP3から引継ぎ：${escapeHtml(calc.ctx.start || '未設定')}〜${escapeHtml(calc.ctx.end || '未設定')}／${escapeHtml(calc.ctx.taxScenario === 'foodProposal' ? '食品1％政策試算' : '現行制度')}。A・Bの税額と適用状態は現在のSTEP3結果です。</div>`;
+  $('cashflowInherited').innerHTML = `<div class="notice">STEP3から引継ぎ：${escapeHtml(calc.ctx.start || '未設定')}〜${escapeHtml(calc.ctx.end || '未設定')}／${escapeHtml(calc.ctx.taxScenario === 'foodProposal' ? '食品1％参考試算' : '現行制度')}。A・Bの税額と適用状態は現在のSTEP3結果です。</div>`;
   const notes = [...(calc.inputUnconfirmedItems||[]),...adapter.assumptions,...adapter.reasons,
     `中間納付：${$('cashflowInterimStatus').selectedOptions[0]?.textContent || '未確認'}。${autoInterim ? autoInterim.basis.source : ''}`,
     ...activeMonthIds.map(id => {
@@ -7060,7 +7064,7 @@ function renderMethodCashflow(calc, comparison){
   latestCashflow = {mode:'methodImpact',adapter,engine:complete ? engine : null,panelData,methodLabel:`${adapter.plans.base.label} → ${adapter.plans.changed.label}`,
     notes:[...new Set([...uniqueNotes,...(engine?.reasons || []),failure].filter(Boolean))],autoInterim,partial:!complete};
   const printNotes=[...new Set([...uniqueNotes,...(engine?.reasons || []),failure].filter(Boolean))];
-  $('cashflowPrintReport').innerHTML = `<h1>${escapeHtml(APP_META.name)}</h1><p>課税方式別の資金推移／対象期 ${escapeHtml(calc.ctx.start || '')}〜${escapeHtml(calc.ctx.end || '')}／${escapeHtml(adapter.plans.base.label)}・${escapeHtml(adapter.plans.changed.label)}／${escapeHtml(calc.ctx.taxScenario === 'foodProposal' ? '食品1％政策試算' : '現行制度')}</p>${taxRows}${panelData ? `<section class="cashflow-print-visual"><h2>月別資金推移と内訳</h2>${cashflowPanelPrintHtml(panelData)}</section>` : ''}<section class="cashflow-print-tax"><h2>年税額・納付・還付の比較</h2>${methodComparisonTable || `<p>未算定：${escapeHtml(status + ' ' + reason)}</p>`}</section><section class="cashflow-print-assumptions"><h2>前提・未確認事項</h2><ul>${printNotes.map(note => `<li>${escapeHtml(note)}</li>`).join('')}</ul></section>${autoInterim ? `<section class="cashflow-print-interim"><h2>中間納付の詳細</h2>${cashflowAutoHtml(autoInterim)}</section>` : ''}`;
+  $('cashflowPrintReport').innerHTML = `<h1>${escapeHtml(APP_META.name)}</h1><p>課税方式別の資金推移／対象期 ${escapeHtml(calc.ctx.start || '')}〜${escapeHtml(calc.ctx.end || '')}／${escapeHtml(adapter.plans.base.label)}・${escapeHtml(adapter.plans.changed.label)}／${escapeHtml(calc.ctx.taxScenario === 'foodProposal' ? '食品1％参考試算' : '現行制度')}</p>${taxRows}${panelData ? `<section class="cashflow-print-visual"><h2>月別資金推移と内訳</h2>${cashflowPanelPrintHtml(panelData)}</section>` : ''}<section class="cashflow-print-tax"><h2>年税額・納付・還付の比較</h2>${methodComparisonTable || `<p>未算定：${escapeHtml(status + ' ' + reason)}</p>`}</section><section class="cashflow-print-assumptions"><h2>前提・未確認事項</h2><ul>${printNotes.map(note => `<li>${escapeHtml(note)}</li>`).join('')}</ul></section>${autoInterim ? `<section class="cashflow-print-interim"><h2>中間納付の詳細</h2>${cashflowAutoHtml(autoInterim)}</section>` : ''}`;
 }
 function cashflowTransactionKey(calc, comparison, sourcePeriodConfirmed){
   return JSON.stringify({start:calc.ctx.start,end:calc.ctx.end,scenario:calc.ctx.taxScenario,
@@ -7090,7 +7094,7 @@ function renderCashflow(calc, comparison){
   $('cashflowPriorProxyMethodField').classList.toggle('is-hidden',!methodImpact || $('cashflowAutoBasis').value !== 'step3');
   $('cashflowScopeGuide').textContent = methodImpact
     ? 'STEP3で比較した課税方式の同じ年税額を、納付・還付の月に配置して資金推移を比較します。税額や方式の適用判定はSTEP4では変更しません。'
-    : '食品の軽減8％を維持する案と、対象食品を1％へ変更する案の資金差額です。改正案・法案成立前の政策試算であり、実際の入出金予定や申告額ではありません。';
+    : '食品の軽減8％を維持する案と、対象食品を1％へ変更する案の資金差額です。改正法に基づく参考試算であり、実際の入出金予定や申告額ではありません。';
   $('cashflowScopeDetail').textContent = cashActualMode()==='csv'
     ? '確認済み資金科目の過去実績を対象期の月順へ置き、過去の消費税納付・還付を除いて両案の税金予定を重ねる参考試算です。期首残高や将来の資金不足は判定しません。'
     : cashActualMode()==='manual'
@@ -7121,7 +7125,7 @@ function renderCashflow(calc, comparison){
   methodSelect.value = methodKey;
   renderStep4MethodPicker(calc,comparison,chosen,methodKey);
   const methodLabel = methodSelect.selectedOptions[0]?.textContent || '未選択';
-  $('cashflowScopeGuide').textContent = `日常取引による8％→1％の資金影響は課税方式によらず共通です。現在は${methodLabel}の場合の消費税納付・還付を反映します。改正案・法案成立前の参考試算です。`;
+  $('cashflowScopeGuide').textContent = `日常取引による8％→1％の資金影響は課税方式によらず共通です。現在は${methodLabel}の場合の消費税納付・還付を反映します。改正法に基づく参考試算です。`;
   $('cashflowCsvFields').classList.toggle('is-hidden', $('cashflowDistribution').value !== 'csv');
   const scheduled = $('cashflowInterimStatus').value === 'scheduled';
   const autoSelected = $('cashflowInterimStatus').value === 'auto';
@@ -7224,8 +7228,8 @@ function renderCashflow(calc, comparison){
     const maxMonth = engine.maxDrawdown?.month || null;
     const cards = `<div class="cashflow-summary"><div>対象食品売上の入金差<strong>${yen(engine.totals.sales)}</strong></div><div>仕入支払による資金増減<strong>${yen(engine.totals.purchase)}</strong></div><div>当期税額差（変更−基準）<strong>${taxLabel === '未算定' ? '未算定' : yen(adapter.annualTax.changed - adapter.annualTax.base)}</strong></div><div>対象期末の累積差<strong>${partial ? '取引のみ ' : ''}${yen(engine.periodEndCumulative)}</strong></div><div>最大の一時資金減少（月末）<strong>${partial ? '税金込みは未算定' : yen(engine.maxDrawdown.amount)}</strong>${!partial ? `<small>${maxMonth ? escapeHtml(maxMonth) + ' 月末' : '減少なし'}</small>` : ''}</div><div>精算後の累積差<strong>${partial ? '未算定' : yen(engine.finalCumulative)}</strong></div></div>`;
     const state = partial ? `<div class="notice warn">部分試算：既存の最終差額は取引差額のみです。月別パネルには両案の差額と整合する確認済み予定だけを参考表示する場合があります。税金込みの最終差額と最大減少は未算定です。${escapeHtml(engine.reasons.join(' / '))}</div>`
-      : `<div class="notice">税額はSTEP3の同じ方式・同じ政策比較の${taxLabel}を使用。中間納付を差し引いた確定差額だけを後日計上しています。</div>`;
-    const planHeading=`<div class="notice"><strong>税率変更による比較（${escapeHtml(methodLabel)}）</strong><br>基準案 A：現行税率（10％・軽減8％）／変更案 B：食品1％政策試算。同じ課税方式で税率・価格の前提を比較します。</div>`;
+      : `<div class="notice">税額はSTEP3の同じ方式・同じ税率比較の${taxLabel}を使用。中間納付を差し引いた確定差額だけを後日計上しています。</div>`;
+    const planHeading=`<div class="notice"><strong>税率変更による比較（${escapeHtml(methodLabel)}）</strong><br>基準案 A：現行税率（10％・軽減8％）／変更案 B：食品1％参考試算。同じ課税方式で税率・価格の前提を比較します。</div>`;
     $('cashflowResult').innerHTML = planHeading + state + cards;
     const panelData = buildStep4Panel(engine,adapter,calc,comparison,'rateImpact',
       {A:`基準案 A・現行税率・${methodLabel}`,B:`変更案 B・食品1％試算・${methodLabel}`},
@@ -7243,7 +7247,7 @@ function renderCashflow(calc, comparison){
         Object.values(row.baseTax).some(Boolean) || Object.values(row.changedTax).some(Boolean)).map(row => `<tr><td>${escapeHtml(row.month)}</td><td>${yen(row.baseTax.interim)}</td><td>${yen(row.changedTax.interim)}</td><td>${yen(row.baseTax.settlement)}</td><td>${yen(row.changedTax.settlement)}</td><td>${yen(row.baseTax.refund)}</td><td>${yen(row.changedTax.refund)}</td></tr>`).join('')}</tbody></table></div>`;
     $('cashflowDetails').innerHTML = foodBasis + taxBasis + (autoInterim ? `<h4>中間納付の自動設定</h4>${cashflowAutoHtml(autoInterim)}` : '') + `<h4>配分・未確認事項</h4><ul>${[...new Set([...uniqueNotes,...engine.reasons])].map(note => `<li>${escapeHtml(note)}</li>`).join('')}</ul>`;
     latestCashflow = {adapter,engine,panelData,methodLabel,notes:[...uniqueNotes,...engine.reasons],state,partial,autoInterim};
-    $('cashflowPrintReport').innerHTML = `<h1>${escapeHtml(APP_META.name)}</h1><p>食品1％による資金繰りへの影響（${escapeHtml(methodLabel)}）／対象期 ${escapeHtml(calc.ctx.start)}〜${escapeHtml(calc.ctx.end)}／改正案・法案成立前の政策試算</p>${cards}<section class="cashflow-print-visual"><h2>月別資金推移と内訳（${escapeHtml(methodLabel)}）</h2>${cashflowPanelPrintHtml(panelData)}</section><section class="cashflow-print-tax"><h2>年税額・納付・還付の比較</h2><p>STEP3年税額：A 現行8％ ${yen(adapter.annualTax.base)}／B 食品1％ ${yen(adapter.annualTax.changed)}。</p>${taxBasis}</section><section class="cashflow-print-assumptions"><h2>前提・未確認事項</h2>${planHeading}${state}${foodBasis}<h4>配分・未確認事項</h4><ul>${[...new Set([...uniqueNotes,...engine.reasons])].map(note => `<li>${escapeHtml(note)}</li>`).join('')}</ul></section>${autoInterim ? `<section class="cashflow-print-interim"><h2>中間納付の詳細</h2>${cashflowAutoHtml(autoInterim)}</section>` : ''}`;
+    $('cashflowPrintReport').innerHTML = `<h1>${escapeHtml(APP_META.name)}</h1><p>食品1％による資金繰りへの影響（${escapeHtml(methodLabel)}）／対象期 ${escapeHtml(calc.ctx.start)}〜${escapeHtml(calc.ctx.end)}／改正法に基づく参考試算</p>${cards}<section class="cashflow-print-visual"><h2>月別資金推移と内訳（${escapeHtml(methodLabel)}）</h2>${cashflowPanelPrintHtml(panelData)}</section><section class="cashflow-print-tax"><h2>年税額・納付・還付の比較</h2><p>STEP3年税額：A 現行8％ ${yen(adapter.annualTax.base)}／B 食品1％ ${yen(adapter.annualTax.changed)}。</p>${taxBasis}</section><section class="cashflow-print-assumptions"><h2>前提・未確認事項</h2>${planHeading}${state}${foodBasis}<h4>配分・未確認事項</h4><ul>${[...new Set([...uniqueNotes,...engine.reasons])].map(note => `<li>${escapeHtml(note)}</li>`).join('')}</ul></section>${autoInterim ? `<section class="cashflow-print-interim"><h2>中間納付の詳細</h2>${cashflowAutoHtml(autoInterim)}</section>` : ''}`;
   }catch(error){
     $('cashflowResult').innerHTML = `<div class="notice warn">資金繰りの予定条件を確認してください：${escapeHtml(error.message)}</div>`;
     $('cashflowChart').innerHTML = '';
@@ -7270,7 +7274,7 @@ function cashflowExportText(snapshot){
   if(snapshot?.mode === 'methodImpact'){
     const {adapter,engine,notes,autoInterim} = snapshot;
     const lines = [APP_META.name,'課税方式別の資金推移',`対象期：${adapter.source.taxPeriod.start}〜${adapter.source.taxPeriod.end}`,`資金増減の基準：${cashBaseLabel()}`,
-      `税率前提：${adapter.scenario === 'foodProposal' ? '食品1％政策試算' : '現行制度'}`,
+      `税率前提：${adapter.scenario === 'foodProposal' ? '食品1％参考試算' : '現行制度'}`,
       `基準案A：${adapter.plans.base.label}／税額 ${methodPlanDisplay(adapter.plans.base)}／${methodPlanStatusLabel(adapter.plans.base)}`,
       `変更案B：${adapter.plans.changed.label}／税額 ${methodPlanDisplay(adapter.plans.changed)}／${methodPlanStatusLabel(adapter.plans.changed)}`,
       `資金推移：${engine ? '算定' : '未算定'}`];
@@ -7290,7 +7294,7 @@ function cashflowExportText(snapshot){
   }
   if(!snapshot) return '資金繰りへの影響：未算定。食品1％試算と入力を確認してください。';
   const {adapter,engine,methodLabel,notes} = snapshot;
-  const lines = [APP_META.name,`食品1％による資金繰りへの影響（${methodLabel}）／改正案・法案成立前`,
+  const lines = [APP_META.name,`食品1％による資金繰りへの影響（${methodLabel}）／改正法に基づく試算`,
     `対象期：${adapter.periodStart}〜${adapter.periodEnd}`,`表示方式：${methodLabel}`,`資金増減の基準：${cashBaseLabel()}`,
     'A＝現行税率（食品8％）、B＝食品1％。日常取引の8％→1％差は課税方式によらず共通。',
     `月別配分：${cashflowDistributionLabel(adapter.distribution)}`,
@@ -7353,7 +7357,7 @@ function cashflowCsvText(snapshot){
   if(snapshot?.mode === 'methodImpact'){
     const {adapter,engine,notes,autoInterim} = snapshot;
     const rows = [['項目','値'],['ツール名',APP_META.name],['比較種類','課税方式別の資金推移'],['対象期',`${adapter.source.taxPeriod.start}〜${adapter.source.taxPeriod.end}`],['資金増減の基準',cashBaseLabel()],
-      ['税率前提',adapter.scenario === 'foodProposal' ? '食品1％政策試算' : '現行制度'],
+      ['税率前提',adapter.scenario === 'foodProposal' ? '食品1％参考試算' : '現行制度'],
       ['基準案A',adapter.plans.base.label],['基準案A税額',adapter.plans.base.eligibility === ELIGIBILITY.INELIGIBLE ? '適用対象外' : adapter.plans.base.amount ?? '未算定'],['基準案A状態',methodPlanStatusLabel(adapter.plans.base)],
       ['変更案B',adapter.plans.changed.label],['変更案B税額',adapter.plans.changed.eligibility === ELIGIBILITY.INELIGIBLE ? '適用対象外' : adapter.plans.changed.amount ?? '未算定'],['変更案B状態',methodPlanStatusLabel(adapter.plans.changed)],
       ['資金推移',engine ? '算定' : '未算定']];
@@ -7376,7 +7380,7 @@ function cashflowCsvText(snapshot){
   }
   if(!snapshot) return '項目,値\r\n資金繰り,未算定';
   const {adapter,engine,methodLabel,notes} = snapshot;
-  const rows = [['項目','値'],['ツール名',APP_META.name],['タイトル',`食品1％による資金繰りへの影響（${methodLabel}）`],['試算の位置付け','改正案・法案成立前の資金繰り概算'],['対象期',`${adapter.periodStart}〜${adapter.periodEnd}`],
+  const rows = [['項目','値'],['ツール名',APP_META.name],['タイトル',`食品1％による資金繰りへの影響（${methodLabel}）`],['試算の位置付け','改正法に基づく資金繰り概算'],['対象期',`${adapter.periodStart}〜${adapter.periodEnd}`],
     ['表示方式',methodLabel],['資金増減の基準',cashBaseLabel()],['配分',cashflowDistributionLabel(adapter.distribution)],
     ['日常取引の前提','8％→1％の資金影響は課税方式によらず共通'],
     ['基準案税額',adapter.annualTax.base ?? '未算定'],['変更案税額',adapter.annualTax.changed ?? '未算定']];
@@ -8173,8 +8177,8 @@ function init(){
   $('copyYear').textContent = '2026';
   $('footerVersion').textContent = APP_META.version;
   $('footerDate').textContent = `最終更新日: ${APP_META.updatedAt}`;
-  $('footerLawBasis').textContent = `現行制度時点：${APP_META.currentLawBasisLabel} / 政策試算：${APP_META.proposalBasisLabel}`;
-  $('lawBasisMemo').textContent = `現行制度時点: ${APP_META.currentLawBasisLabel} / 政策試算: ${APP_META.proposalBasisLabel}`;
+  $('footerLawBasis').textContent = `現行制度時点：${APP_META.currentLawBasisLabel} / 飲食料品1％：${APP_META.proposalBasisLabel}`;
+  $('lawBasisMemo').textContent = `現行制度時点: ${APP_META.currentLawBasisLabel} / 飲食料品1％: ${APP_META.proposalBasisLabel}`;
   $('lastUpdatedLabel').textContent = `${APP_META.version} / ${APP_META.updatedAt}`;
   handleLegacyStorage();
   restoreState();

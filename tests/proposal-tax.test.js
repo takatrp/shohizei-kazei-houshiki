@@ -284,7 +284,7 @@ test('[r19-T07-T09] 期首前届出は特例の事前提出も確認し、4月1�
     const result = eligibleSwitch({ periodStart:'2027-04-01', periodEnd:'2028-03-31', filingStatus, filingDate:'2027-03-15' });
     assert.equal(result.eligibility, ELIGIBILITY.UNKNOWN);
     assert.equal(result.effectiveFrom, '');
-    assert.match(result.confirmations.join(' '), /法案成立後の事前提出/);
+    assert.match(result.confirmations.join(' '), /施行日前でも提出/);
     assert.match(result.confirmations.join(' '), /４月１日期首/);
   }
   const calendar = eligibleSwitch({ filingStatus:'planned', filingDate:'2026-12-20' });

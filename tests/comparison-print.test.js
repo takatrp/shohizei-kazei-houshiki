@@ -67,7 +67,7 @@ function harness(names){
 test('[r28印刷03] 専用帳票は確認前提と計算方法を保持し、CSV個別情報・内部費用・エラー原文を載せない', () => {
   const h = harness(['renderComparisonPrint']);
   h.calc.ctx.taxScenario = 'foodProposal';
-  h.calc.ctx.taxScenarioLabel = '飲食料品1％・大綱に基づく試算';
+  h.calc.ctx.taxScenarioLabel = '飲食料品1％（2027年4月適用開始）の試算';
   h.calc.inputErrors = ['ERROR_SOURCE_SECRET', '<script>PRIVATE_ERROR_SECRET</script>'];
   h.calc.smallDifference = true;
   h.context.renderComparisonPrint(h.calc, {
@@ -77,7 +77,7 @@ test('[r28印刷03] 専用帳票は確認前提と計算方法を保持し、CSV
   const markup = h.element('comparisonPrintContent').innerHTML;
   for(const text of ['未算定','入力エラー2件','2028-01-01','基準期間売上高は未確認','仮除外2明細','11,000円','金額不明1明細',
     '元取引の税率は未確認','入力税率を仮定','全額控除','仕入の用途確認が必要','用途別税額が未入力','用途別税額は入力値固定',
-    '差額は飲食料品1％試算 − 現行税率','大綱','未施行']) assert.ok(markup.includes(text), text);
+    '差額は飲食料品1％試算 − 現行税率','改正法','参考試算']) assert.ok(markup.includes(text), text);
   assert.doesNotMatch(markup, /SECRET|987654|<script>|trace-body|<details|calculation-trace/);
   for(const note of DEFERRED_LIMITATIONS.filter(item => !item.startsWith('4期試算'))) assert.ok(markup.includes(h.context.escapeHtml(note)), '当期の個別確認事項を帳票にも保持する');
   assert.match(markup, /1億円/);

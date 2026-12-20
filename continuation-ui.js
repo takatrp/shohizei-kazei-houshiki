@@ -54,7 +54,7 @@
     voluntary.querySelector('p').textContent+=' CSVの特定期間実績は資料期の課税・免税を確認できる場合に共用します。不明な場合は既存の特定期間売上高で補足できます。';
     byId('currentReturnMethod').closest('.grid').after(voluntary);
     for(const [key,id] of Object.entries({registrationStatus:'voluntaryRegistrationStatus',targetStatus:'voluntaryTargetStatus',exitStatus:'voluntaryExitStatus',exitFilingDate:'voluntaryExitFilingDate',route:'voluntaryRoute',filingStatus:'voluntaryFiling',filingDate:'voluntaryFilingDate',registrationDate:'voluntaryRegistrationDate',assetRestrictionState:'voluntaryAsset',otherObligation:'voluntaryOther',exitDate:'voluntaryExit'})) bind(id,()=>state.voluntary[key],v=>state.voluntary[key]=v);
-    const prior=document.createElement('details');prior.id='foodInterimDetails';prior.innerHTML='<summary>通常中間納付と食品特例を比較（政策試算）</summary><p class="mini">実際の前期資料を使います。STEP3の代理額・当期入力からは自動転記しません。旧保存の「一般課税など」は正確な方式へ推定しません。</p><div id="foodPriorScope" class="mini"></div><div class="grid two">'+
+    const prior=document.createElement('details');prior.id='foodInterimDetails';prior.innerHTML='<summary>通常中間納付と食品特例を比較（参考試算）</summary><p class="mini">実際の前期資料を使います。STEP3の代理額・当期入力からは自動転記しません。旧保存の「一般課税など」は正確な方式へ推定しません。</p><div id="foodPriorScope" class="mini"></div><div class="grid two">'+
       select('foodPriorMethod','前期の正確な適用方式',[['','未確認'],['regular','一般課税'],['simplified','簡易課税'],['special2','2割特例'],['special3','3割特例']])+
       select('foodPriorBusiness','前期の事業区分（複数事業は未対応）',[['','未確認'],...ShohizeiFourAmountEntry.INDUSTRIES.map(x=>[x.businessType,x.label])])+
       select('foodPriorFoodRate','前期食品の実際の元税率',[['','未確認'],['8','8％実績'],['1','1％実績'],['mixed','8％・1％が混在']])+field('foodPriorSales','前期食品売上（税込合計）')+field('foodPriorOtherSales','前期その他売上（税込10％）')+
@@ -317,7 +317,7 @@
         lastProjection.periods.slice(1).forEach((p,i)=>{for(const [key,id] of [['salesGrowth','futureSales'+i],['purchaseGrowth','futurePurchases'+i],['investment','futureInvestment'+i],...(i===0?[['baseSales','futureBase'+i]]:[])])bind(id,()=>periodAssumptions(p)[key],v=>{state.periods[periodKey(p)]={...periodAssumptions(p),[key]:v};});});
       }
       const rows=projectionRows(lastProjection),opt=lastProjection.optimized;
-      byId('foodProjectionResults').innerHTML='<p class="notice warn">改正案の政策シナリオ。各期の税率・参照期間で再計算しています。未確認の方式は最適経路へ含めません。</p>'+(opt.ok?`<p>${opt.selectionStatus==='planned'?'期限内提出を仮定した経路':'入力済み届出条件内の経路'}：${yen(opt.cumulative)}。${opt.bestRoute.map(x=>esc(METHOD_LABELS[x.method])).join(' → ')}</p>`:`<p>選択可能な累計経路は未確定：${esc(opt.reason)}</p>`)+`<div class="table-wrap"><table><thead><tr>${['課税期間','方式','参考税額（円）','状態','不足理由','参照期間'].map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')}</tbody></table></div><p class="mini">将来期は年額・現在の構成を引き継ぐ予測です。特定期間や資産制限は確認できない期だけ未確認とし、免税復帰を自動確定しません。</p>`;
+      byId('foodProjectionResults').innerHTML='<p class="notice warn">飲食料品1％の適用期間を反映した参考試算です。各期の税率・参照期間で再計算しています。未確認の方式は最適経路へ含めません。</p>'+(opt.ok?`<p>${opt.selectionStatus==='planned'?'期限内提出を仮定した経路':'入力済み届出条件内の経路'}：${yen(opt.cumulative)}。${opt.bestRoute.map(x=>esc(METHOD_LABELS[x.method])).join(' → ')}</p>`:`<p>選択可能な累計経路は未確定：${esc(opt.reason)}</p>`)+`<div class="table-wrap"><table><thead><tr>${['課税期間','方式','参考税額（円）','状態','不足理由','参照期間'].map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')}</tbody></table></div><p class="mini">将来期は年額・現在の構成を引き継ぐ予測です。特定期間や資産制限は確認できない期だけ未確認とし、免税復帰を自動確定しません。</p>`;
       if(calc.ctx.viewMode==='projection')byId('foodProjectionDetails').open=true;
     }else lastProjection=null;
   }
@@ -415,14 +415,14 @@
     if(!same&&Object.values(selection).includes('special'))result.selectionReasons.push('前期額を別々に仮定した案には食品特例の自動額を反映せず、通常納付を保持しています。');
     result.selection=selection;result.appliedSelection=applied;
     const label=side=>`${side}：${applied[side]==='special'?'食品特例を利用予定':'通常納付'}`;
-    const extra={foodSpecial:result,interimSelection:applied,interimMethodLabel:Object.values(applied).includes('special')?`${label('A')}／${label('B')}（食品特例は政策試算）`:'通常の前期実績方式（A・Bとも通常納付）'};
+    const extra={foodSpecial:result,interimSelection:applied,interimMethodLabel:Object.values(applied).includes('special')?`${label('A')}／${label('B')}（食品特例は参考試算）`:'通常の前期実績方式（A・Bとも通常納付）'};
     if(actual&&same){return {...auto,...extra,base:result.selectedPlans.A,changed:result.selectedPlans.B,ready:result.selectedPlans.A?.status==='ready'&&result.selectedPlans.B?.status==='ready'};}
     return {...auto,...extra};
   }
   function interimExport(auto){
     const c=auto?.foodSpecial;if(!c)return [];
     const label=value=>value==='special'?'食品特例':'通常納付';
-    return [['食品中間特例の比較（利用予定とは別）','改正案の政策試算'],['中間納付の利用指定',`A：${label(c.selection?.A)}／B：${label(c.selection?.B)}`],['資金繰りへの反映',auto.interimMethodLabel],['中間特例の状態',c.status],...[...(c.reasons||[]),...(c.selectionReasons||[])].map(x=>['中間特例の不足・前提',x]),...(c.differences||[]).map(x=>['中間特例比較',x.sequence,x.dueDate,x.ordinary,x.special??'未算定',x.retained??'未算定']),['特例を使った場合に当期中に残る額（年税額差ではありません）',c.retainedDuringPeriod??'未算定']];
+    return [['食品中間特例の比較（利用予定とは別）','改正法に基づく参考試算'],['中間納付の利用指定',`A：${label(c.selection?.A)}／B：${label(c.selection?.B)}`],['資金繰りへの反映',auto.interimMethodLabel],['中間特例の状態',c.status],...[...(c.reasons||[]),...(c.selectionReasons||[])].map(x=>['中間特例の不足・前提',x]),...(c.differences||[]).map(x=>['中間特例比較',x.sequence,x.dueDate,x.ordinary,x.special??'未算定',x.retained??'未算定']),['特例を使った場合に当期中に残る額（年税額差ではありません）',c.retainedDuringPeriod??'未算定']];
   }
   function interimHtml(auto){const rows=interimExport(auto);return rows.length?'<div class="notice warn"><strong>通常納付と食品特例の自動比較</strong>'+rows.map(r=>'<p>'+r.map(esc).join(' / ')+'</p>').join('')+'</div>':'';}
   function selectionEligibility(ctx,key,base){
@@ -457,7 +457,7 @@
     if(calc.ctx.taxScenario==='foodProposal'){
       for(const e of estimates)rows.push(['食品対象期間額',e.kind,e.amount??'未算定',e.label,e.reason||'']);
       if(byId('foodProjectionDetails')?.open||calc.ctx.viewMode==='projection'){
-        const p=projectionPlan(calc);rows.push(['措置終了後まで比較','政策シナリオ'],...projectionRows(p));
+        const p=projectionPlan(calc);rows.push(['措置終了後まで比較','税率変更の試算'],...projectionRows(p));
         rows.push(['累計経路',p.optimized.ok?Math.round(p.optimized.cumulative):'未確定',p.optimized.reason||p.optimized.selectionStatus]);
       }
     }

@@ -117,7 +117,7 @@ test('MC01/03 同じ食品1％シナリオのSTEP3方式別税額だけを受け
   assert.deepEqual(result.purchaseDeltas,[]);
   assert.equal(result.annualSalesDelta,0);
   assert.equal(result.annualPurchaseDelta,0);
-  assert.equal(result.plans.base.precision,'食品政策概算');
+  assert.equal(result.plans.base.precision,'食品1％概算');
   assert.equal(result.distribution.used,'not-applicable');
 });
 

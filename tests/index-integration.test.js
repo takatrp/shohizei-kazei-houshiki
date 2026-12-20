@@ -691,7 +691,7 @@ function currentRateComparisonHarness(){
     METHOD_LABELS:{ regular:'本則課税', simplified:'簡易課税', special2:'2割特例', special3:'3割特例' },
     TAX_SCENARIOS:{
       current:{ label:'現行税率（標準10％・軽減8％）', reducedRate:8 },
-      foodProposal:{ label:'飲食料品1％・大綱に基づく試算', reducedRate:8, foodRate:1 }
+      foodProposal:{ label:'飲食料品1％（2027年4月適用開始）の試算', reducedRate:8, foodRate:1 }
     }
   });
   vm.runInContext(['yen','renderComparisonPrint','renderMethodCards','buildCurrentRateComparison','renderCurrentRateComparison'].map(functionSource).join('\n'), h.context);
@@ -1736,7 +1736,7 @@ test('[r28印刷01] 通常3列・食品5列に絞り、専用帳票は画面と�
       assert.match(print, /5,000円/);
       assert.match(print, /35,000円/);
       assert.match(print, /減少/);
-      assert.match(print, /大綱|未施行/);
+      assert.match(print, /改正法/);
     }else assert.doesNotMatch(print, /data-column="(?:current|difference)"/);
     assert.equal(JSON.stringify(calc), before);
   }
@@ -2555,12 +2555,12 @@ test('[r19-T10] 期首前の提出予定は画面・顧客前提とも特例の�
   h.context.renderSwitchDecision(calc, decision);
   assert.equal(decision.execution.status, '要確認');
   assert.equal(decision.execution.twoYearBindingWaived, false);
-  assert.match(h.element('switchExecutionResult').innerHTML, /法案成立後の事前提出/);
-  assert.match(decision.customer.assumptions.join(' '), /法案成立後の事前提出/);
+  assert.match(h.element('switchExecutionResult').innerHTML, /施行日前でも提出/);
+  assert.match(decision.customer.assumptions.join(' '), /施行日前でも提出/);
   assert.doesNotMatch(decision.customer.assumptions.join(' '), /期中届出特例と区別/);
-  assert.match(h.context.customerDecisionText(decision.customer), /法案成立後の事前提出/);
-  assert.match(h.context.customerDecisionCsv(decision.customer), /法案成立後の事前提出/);
-  assert.match(h.element('customerPrintReport').innerHTML, /法案成立後の事前提出/);
+  assert.match(h.context.customerDecisionText(decision.customer), /施行日前でも提出/);
+  assert.match(h.context.customerDecisionCsv(decision.customer), /施行日前でも提出/);
+  assert.match(h.element('customerPrintReport').innerHTML, /施行日前でも提出/);
 });
 
 test('[r19-T01-T06] 届出状態の切替とHTML追加確認で開始日・解除表示・印刷内容が再整合する', () => {
@@ -2707,16 +2707,16 @@ test('[r18-C] 現行4期の将来重複は売上構成に依存せず画面・�
   const ctx = { ...h.ctx, start:'2026-01-01', end:'2026-12-31', viewMode:'projection', taxScenario:'current' };
   const note = h.context.currentLawProjectionNotice(ctx);
   assert.match(note, /全期を現行税率/);
-  assert.match(note, /食品1％提案を反映していません/);
+  assert.match(note, /食品1％を反映していません/);
   const calc = { ctx, regular:{ taxableSalesRatio:null }, purchases:{ adjustment:0, exemptBuckets:[] }, sales:{ simplified:{ methodLabel:'通常' }, rows:[] }, highAssetRegular:{ reason:'' }, unconfirmedItems:[], methods:[], best:null };
   assert.match(h.context.buildAssumptionRows(calc).map(row => row.join(':')).join(' '), /4期試算の税率前提.*全期を現行税率/);
   h.context.calculateProjectionPlan = () => ({ optimized:{ ok:false, reason:'経路確認中' } });
   h.context.renderProjection(calc);
-  assert.match(h.element('projectionPolicyNotice').textContent, /食品1％提案を反映していません/);
-  assert.match(h.context.buildSummaryText(calc), /4期試算の税率前提:.*食品1％提案を反映していません/);
-  assert.match(h.context.buildCsvText(calc), /4期試算の税率前提,.*食品1％提案を反映していません/);
+  assert.match(h.element('projectionPolicyNotice').textContent, /食品1％を反映していません/);
+  assert.match(h.context.buildSummaryText(calc), /4期試算の税率前提:.*食品1％を反映していません/);
+  assert.match(h.context.buildCsvText(calc), /4期試算の税率前提,.*食品1％を反映していません/);
   h.context.renderPrintAssumptions(calc);
-  assert.match(h.element('printAssumptions').innerHTML, /食品1％提案を反映していません/);
+  assert.match(h.element('printAssumptions').innerHTML, /食品1％を反映していません/);
   assert.equal(h.context.currentLawProjectionNotice({ ...ctx, viewMode:'single' }), '');
   assert.equal(h.context.currentLawProjectionNotice({ ...ctx, taxScenario:'foodProposal' }), '');
   h.context.renderProjection({ ctx:{ ...ctx, viewMode:'single' } });
